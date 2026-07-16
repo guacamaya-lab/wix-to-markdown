@@ -1,0 +1,28 @@
+{
+  "name": "wix-to-markdown",
+  "version": "1.0.0",
+  "description": "Export your entire Wix blog to Markdown — posts, images, and all assets. Works with Astro, Hugo, Jekyll, and any static site generator.",
+  "type": "module",
+  "author": "Guacamaya Lab",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/guacamayalab/wix-to-markdown"
+  },
+  "scripts": {
+    "fetch-posts": "node scripts/1-fetch-posts.mjs",
+    "scrape-bodies": "node scripts/2-scrape-bodies.mjs",
+    "fix-categories": "node scripts/3-fix-categories.mjs",
+    "download-body-images": "node scripts/4-download-body-images.mjs",
+    "scrape-assets": "node scripts/5-scrape-all-assets.mjs",
+    "migrate": "npm run fetch-posts && npm run scrape-bodies && npm run fix-categories && npm run download-body-images && npm run scrape-assets"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "turndown": "^7.2.0"
+  }
+}
